@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF5EF; /* Fondo */
+  --foreground: #1E1E1E; /* Texto principal */
+  --pastel-yellow: #F9E48D;
+  --pastel-pink: #F7C6D9;
+  --pastel-green: #C9D8A2;
+  --pastel-purple: #D5C4E3;
+  --pastel-blue: #B7D5E5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-pastel-yellow: var(--pastel-yellow);
+  --color-pastel-pink: var(--pastel-pink);
+  --color-pastel-green: var(--pastel-green);
+  --color-pastel-purple: var(--pastel-purple);
+  --color-pastel-blue: var(--pastel-blue);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+}
+
+/* Soft UI helpers */
+.soft-card {
+  @apply rounded-2xl bg-white/70 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_30px_rgba(0,0,0,0.06)] border border-white/40;
+}
+
+.soft-pressable {
+  @apply active:shadow-[inset_0_6px_12px_rgba(0,0,0,0.08)] transition-shadow;
+}
+
+.chip {
+  @apply rounded-full px-3 py-1 text-sm shadow-sm border border-black/5;
+}
+
+.gradient-accent {
+  background: radial-gradient(1200px 800px at 10% -10%, var(--pastel-pink) 0%, transparent 60%),
+    radial-gradient(1000px 700px at 110% 10%, var(--pastel-blue) 0%, transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, var(--pastel-yellow) 0%, transparent 60%),
+    radial-gradient(800px 600px at 120% 120%, var(--pastel-green) 0%, transparent 60%);
+}
